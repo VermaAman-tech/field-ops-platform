@@ -1,0 +1,18 @@
+version: '3.8'
+
+# Development override for docker-compose.yml
+# Use: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  backend-api:
+    build:
+      target: builder  # Use builder stage for dev
+    volumes:
+      - ./apps/backend-api:/app/apps/backend-api
+      - ./libs:/app/libs
+      - /app/apps/backend-api/node_modules
+      - /app/node_modules
+    command: pnpm dev
+    environment:
+      NODE_ENV: development
+
